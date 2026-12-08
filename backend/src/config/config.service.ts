@@ -1,13 +1,12 @@
 import { Injectable } from '@nestjs/common';
 import { ConfigService as NestConfigService } from '@nestjs/config';
-import {
-  SecretsManagerClient,
-  GetSecretValueCommand,
-} from '@aws-sdk/client-secrets-manager';
 
+/**
+ * 애플리케이션 설정 접근자.
+ * Secrets Manager 값은 기동 전에 process.env 로 주입된다 (config/load-secrets.ts, main.ts).
+ */
 @Injectable()
 export class ConfigService {
-  private readonly secrets: Record<string, string> = {};
   private uploadConfig?: {
     dir: string;
     maxFileSize: number;
@@ -17,63 +16,7 @@ export class ConfigService {
   constructor(private readonly nestConfigService: NestConfigService) {}
 
   get(key: string): string | undefined {
-    // 1. Secrets Manager 값 우선 (프로덕션에서)
-    if (this.secrets[key]) {
-      return this.secrets[key];
-    }
-    // 2. 환경 변수 (process.env) 차선
     return this.nestConfigService.get<string>(key);
-  }
-
-  /**
-   * Secrets Manager 사용 여부 확인
-   */
-  shouldUseSecretsManager(): boolean {
-    return this.get('USE_SECRETS_MANAGER') === 'true';
-  }
-
-  /**
-   * Secrets Manager 초기화 (필요시 자동으로 로드)
-   */
-  async initializeSecretsManager(): Promise<void> {
-    if (!this.shouldUseSecretsManager()) {
-      return;
-    }
-
-    const secretName = this.get('SECRETS_MANAGER_SECRET_NAME');
-    if (!secretName) {
-      console.warn('Secrets Manager: USE_SECRETS_MANAGER is true but SECRETS_MANAGER_SECRET_NAME is not defined');
-      return;
-    }
-
-    await this.loadFromSecretsManager(secretName);
-  }
-
-  async loadFromSecretsManager(secretName: string): Promise<void> {
-    if (process.env.NODE_ENV !== 'production') {
-      console.log('Secrets Manager: Skipping in non-production environment.');
-      return;
-    }
-
-    const region = process.env.AWS_REGION || 'ap-northeast-2';
-    const client = new SecretsManagerClient({ region });
-
-    try {
-      const command = new GetSecretValueCommand({ SecretId: secretName });
-      const data = await client.send(command);
-
-      if (data.SecretString) {
-        const secretValues = JSON.parse(data.SecretString);
-        for (const key in secretValues) {
-          this.secrets[key] = secretValues[key];
-        }
-        console.log(`Secrets Manager: Successfully loaded secrets from ${secretName}`);
-      }
-    } catch (error) {
-      console.error('Secrets Manager: Error retrieving secrets:', error);
-      // 프로덕션 환경에서 시크릿 로드 실패 시 프로세스를 종료하여 불안정한 상태 방지
-      process.exit(1);
-    }
   }
 
   /**
@@ -159,7 +102,10 @@ export class ConfigService {
    * 필수 환경 변수 검증 (앱 시작 시 호출)
    */
   validateRequiredConfig(): void {
-    const required = ['PORT', 'DB_HOST', 'DB_PORT', 'DB_USERNAME', 'DB_PASSWORD', 'DB_NAME'];
+    const required = [
+      'PORT', 'DB_HOST', 'DB_PORT', 'DB_USERNAME', 'DB_PASSWORD', 'DB_NAME',
+      'JWT_SECRET', 'ENCRYPTION_KEY',
+    ];
     const missing = required.filter(key => !this.get(key));
     
     if (missing.length > 0) {

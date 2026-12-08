@@ -37,7 +37,7 @@ sudo systemctl enable postgresql
 # 데이터베이스 및 사용자 생성
 sudo -u postgres psql
 CREATE DATABASE dailymeal;
-CREATE USER dailymeal_user WITH PASSWORD 'dailymeal2024!';
+CREATE USER dailymeal_user WITH PASSWORD '<DB_PASSWORD>';
 GRANT ALL PRIVILEGES ON DATABASE dailymeal TO dailymeal_user;
 GRANT ALL ON SCHEMA public TO dailymeal_user;
 GRANT CREATE ON SCHEMA public TO dailymeal_user;
@@ -51,7 +51,7 @@ DB_TYPE=postgres
 DB_HOST=localhost
 DB_PORT=5432
 DB_USERNAME=dailymeal_user
-DB_PASSWORD=dailymeal2024!
+DB_PASSWORD=<DB_PASSWORD>
 DB_NAME=dailymeal
 ```
 
@@ -77,7 +77,7 @@ DB_TYPE=postgres \
 DB_HOST=localhost \
 DB_PORT=5432 \
 DB_USERNAME=dailymeal_user \
-DB_PASSWORD='dailymeal2024!' \
+DB_PASSWORD='<DB_PASSWORD>' \
 DB_NAME=dailymeal \
 node backend/scripts/migrate-to-postgres.js
 ```

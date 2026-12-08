@@ -6,15 +6,18 @@ import { AuthService } from './auth.service';
 import { AuthController } from './auth.controller';
 import { JwtStrategy } from './jwt.strategy';
 import { User } from '../entities/user.entity';
+import { requireEnv } from '../config/load-secrets';
 import { UserSettings } from '../entities/user-settings.entity';
 
 @Module({
   imports: [
     TypeOrmModule.forFeature([User, UserSettings]),
     PassportModule,
-    JwtModule.register({
-      secret: process.env.JWT_SECRET || 'dailymeal-fixed-secret-key',
-      signOptions: { expiresIn: '7d' },
+    JwtModule.registerAsync({
+      useFactory: () => ({
+        secret: requireEnv('JWT_SECRET'),
+        signOptions: { expiresIn: '7d' },
+      }),
     }),
   ],
   controllers: [AuthController],

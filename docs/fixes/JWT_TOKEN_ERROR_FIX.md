@@ -72,7 +72,7 @@ pm2 env 0
 **backend/.env:**
 ```bash
 # JWT Configuration
-JWT_SECRET=dailymeal-development-secret-key-do-not-change
+JWT_SECRET=<JWT_SECRET>
 ```
 
 **주의사항:**

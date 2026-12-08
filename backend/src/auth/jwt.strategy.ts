@@ -3,6 +3,7 @@ import { PassportStrategy } from '@nestjs/passport';
 import { ExtractJwt, Strategy } from 'passport-jwt';
 import { AuthService } from './auth.service';
 import { AppLoggerService } from '../common/logger.service';
+import { requireEnv } from '../config/load-secrets';
 
 interface JwtPayload {
   sub: string;
@@ -16,17 +17,14 @@ export class JwtStrategy extends PassportStrategy(Strategy) {
   private readonly logger = AppLoggerService.getLogger('JwtStrategy');
 
   constructor(private authService: AuthService) {
-    const jwtSecret = process.env.JWT_SECRET || 'dailymeal-fixed-secret-key';
 
     super({
       jwtFromRequest: ExtractJwt.fromAuthHeaderAsBearerToken(),
       ignoreExpiration: false,
-      secretOrKey: jwtSecret,
+      secretOrKey: requireEnv('JWT_SECRET'),
     });
 
-    this.logger.info(
-      `JWT Strategy initialized with secret: ${jwtSecret.substring(0, 10)}...`,
-    );
+    this.logger.info('JWT Strategy initialized');
   }
 
   async validate(payload: JwtPayload) {

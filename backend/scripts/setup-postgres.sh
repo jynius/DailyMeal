@@ -33,7 +33,7 @@ echo "👤 데이터베이스 및 사용자 생성..."
 # 환경 변수 또는 기본값 사용
 DB_NAME="${DB_NAME:-dailymeal}"
 DB_USER="${DB_USERNAME:-dailymeal_user}"
-DB_PASSWORD="${DB_PASSWORD:-dailymeal2024!}"
+DB_PASSWORD="${DB_PASSWORD:?DB_PASSWORD 환경 변수를 지정하세요 (예: sudo DB_PASSWORD='...' bash setup-postgres.sh)}"
 
 sudo -u postgres psql << EOF
 -- 기존 데이터베이스 및 사용자 삭제 (있을 경우)

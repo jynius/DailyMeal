@@ -47,7 +47,7 @@ DB_PASSWORD=password
 DB_NAME=dailymeal
 
 # JWT Configuration
-JWT_SECRET=dailymeal-jwt-secret-key-change-this-in-production
+JWT_SECRET=<JWT_SECRET>
 
 # Server Configuration
 PORT=8000

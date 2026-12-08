@@ -267,7 +267,7 @@ http://localhost:3000
 
 ```bash
 # EC2에 SSH 접속
-ssh ec2-user@43.202.215.27
+ssh ec2-user@<EC2_HOST>
 
 # 저장소 업데이트
 cd DailyMeal

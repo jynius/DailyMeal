@@ -12,8 +12,8 @@
 ## 💡 AWS EC2 DNS vs 커스텀 도메인
 
 ### 현재 상황
-- **EC2 퍼블릭 DNS**: `ec2-3-34-138-77.ap-northeast-2.compute.amazonaws.com`
-- **EC2 IP**: `3.34.138.77`
+- **EC2 퍼블릭 DNS**: `<EC2_HOST>`
+- **EC2 IP**: `<EC2_HOST>`
 
 ### 도메인 옵션 비교
 
@@ -41,7 +41,7 @@ EC2 DNS를 사용하면서 HTTPS를 적용하는 가장 간단한 방법입니�
    - AWS Console → Certificate Manager
    - "Request a certificate" 클릭
    - Public certificate 선택
-   - Domain name: `ec2-3-34-138-77.ap-northeast-2.compute.amazonaws.com`
+   - Domain name: `<EC2_HOST>`
    - DNS validation 선택
    - ⚠️ **문제**: EC2 DNS는 Route 53에서 관리하지 않아 DNS 검증이 어려움
 
@@ -51,7 +51,7 @@ EC2 DNS를 사용하면서 HTTPS를 적용하는 가장 간단한 방법입니�
    sudo openssl req -x509 -nodes -days 365 -newkey rsa:2048 \
      -keyout /etc/ssl/private/nginx-selfsigned.key \
      -out /etc/ssl/certs/nginx-selfsigned.crt \
-     -subj "/C=KR/ST=Seoul/L=Seoul/O=DailyMeal/CN=ec2-3-34-138-77.ap-northeast-2.compute.amazonaws.com"
+     -subj "/C=KR/ST=Seoul/L=Seoul/O=DailyMeal/CN=<EC2_HOST>"
    ```
    
    ⚠️ **브라우저 경고**: Self-signed 인증서는 브라우저에서 "안전하지 않음" 경고 표시
@@ -72,7 +72,7 @@ Cloudflare를 사용하면 커스텀 도메인 없이도 HTTPS를 적용할 수 
    ```
    Type: CNAME
    Name: dailymeal
-   Content: ec2-3-34-138-77.ap-northeast-2.compute.amazonaws.com
+   Content: <EC2_HOST>
    Proxy: ON
    ```
 
@@ -120,7 +120,7 @@ sudo mkdir -p /etc/ssl/dailymeal
 sudo openssl req -x509 -nodes -days 365 -newkey rsa:2048 \
   -keyout /etc/ssl/dailymeal/private.key \
   -out /etc/ssl/dailymeal/certificate.crt \
-  -subj "/C=KR/ST=Seoul/L=Seoul/O=DailyMeal/CN=ec2-3-34-138-77.ap-northeast-2.compute.amazonaws.com"
+  -subj "/C=KR/ST=Seoul/L=Seoul/O=DailyMeal/CN=<EC2_HOST>"
 
 # 권한 설정
 sudo chmod 600 /etc/ssl/dailymeal/private.key
@@ -220,7 +220,7 @@ sudo ufw status
 
 ```bash
 # 로컬에서 테스트
-curl -k https://ec2-3-34-138-77.ap-northeast-2.compute.amazonaws.com
+curl -k https://<EC2_HOST>
 ```
 
 ⚠️ **주의**: Self-signed 인증서는 브라우저에서 "안전하지 않음" 경고를 표시합니다.
@@ -269,12 +269,12 @@ curl -k https://ec2-3-34-138-77.ap-northeast-2.compute.amazonaws.com
 - 또는 무료: Freenom, Cloudflare Pages
 
 #### DNS 설정
-현재 EC2 IP: `3.34.138.77`
+현재 EC2 IP: `<EC2_HOST>`
 
 ```
 A 레코드 추가:
-dailymeal.com → 3.34.138.77
-www.dailymeal.com → 3.34.138.77
+dailymeal.com → <EC2_HOST>
+www.dailymeal.com → <EC2_HOST>
 ```
 
 ### 2. Nginx 설치 및 설정
@@ -388,12 +388,12 @@ sudo systemctl status certbot.timer
 ```
 Type: A
 Name: @
-Content: 3.34.138.77
+Content: <EC2_HOST>
 Proxy: ON (주황색 구름 아이콘)
 
 Type: A
 Name: www
-Content: 3.34.138.77
+Content: <EC2_HOST>
 Proxy: ON
 ```
 

@@ -28,7 +28,7 @@ sudo bash scripts/setup-postgres.sh
 DB_HOST=localhost
 DB_PORT=5432
 DB_USERNAME=dailymeal_user
-DB_PASSWORD=dailymeal2024!
+DB_PASSWORD=<DB_PASSWORD>
 DB_NAME=dailymeal
 ```
 
@@ -88,7 +88,7 @@ sudo systemctl enable postgresql
 ```bash
 sudo -u postgres psql
 
-CREATE USER dailymeal_user WITH PASSWORD 'dailymeal2024!';
+CREATE USER dailymeal_user WITH PASSWORD '<DB_PASSWORD>';
 CREATE DATABASE dailymeal OWNER dailymeal_user;
 GRANT ALL PRIVILEGES ON DATABASE dailymeal TO dailymeal_user;
 

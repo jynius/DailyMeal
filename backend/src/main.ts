@@ -1,12 +1,18 @@
 import { NestFactory } from '@nestjs/core'
 import { ValidationPipe, Logger } from '@nestjs/common'
 import { SwaggerModule, DocumentBuilder } from '@nestjs/swagger'
-import { AppModule } from './app.module'
+import { loadSecretsIntoEnv } from './config/load-secrets'
 import { ConfigService } from './config/config.service'
 import * as fs from 'fs'
 
 async function bootstrap() {
   const logger = new Logger('Bootstrap')
+
+  // Secrets Manager 값을 process.env 에 먼저 주입한 뒤 AppModule 을 로드한다.
+  // (data-source, JwtModule, CryptoService 가 로드 시점에 process.env 를 읽기 때문)
+  await loadSecretsIntoEnv()
+  const { AppModule } = await import('./app.module.js')
+
   const app = await NestFactory.create(AppModule)
 
   // ConfigService 가져오기
@@ -14,9 +20,6 @@ async function bootstrap() {
 
   // 필수 환경 변수 검증
   configService.validateRequiredConfig()
-
-  // Secrets Manager에서 설정 로드 (필요시 자동)
-  await configService.initializeSecretsManager()
 
   // CORS 설정 (환경 변수 기반)
   const corsOrigins = configService.getCorsOrigins()

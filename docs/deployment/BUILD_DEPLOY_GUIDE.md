@@ -299,7 +299,7 @@ pm2 start ecosystem.config.js
 ### **초기 배포**
 ```bash
 # EC2 접속
-ssh ec2-user@43.202.215.27
+ssh ec2-user@<EC2_HOST>
 
 # 저장소 클론
 git clone https://github.com/jynius/DailyMeal.git
@@ -322,7 +322,7 @@ pm2 startup
 ### **업데이트 배포**
 ```bash
 # EC2 접속
-ssh ec2-user@43.202.215.27
+ssh ec2-user@<EC2_HOST>
 cd DailyMeal
 
 # 코드 업데이트

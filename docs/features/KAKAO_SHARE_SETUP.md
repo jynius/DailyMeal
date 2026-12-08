@@ -33,7 +33,7 @@ DailyMeal 앱에서 카카오톡 공유 기능을 사용하기 위한 설정 가
 
 ```bash
 # 카카오 API 설정
-NEXT_PUBLIC_KAKAO_API_KEY =ed3fcb925e66c37de96bac113b142ba7
+NEXT_PUBLIC_KAKAO_API_KEY =<KAKAO_JS_KEY>
 NEXT_PUBLIC_KAKAO_API_KEY =여기에_복사한_JavaScript_키_붙여넣기
 ```
 

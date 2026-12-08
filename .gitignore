@@ -200,6 +200,22 @@ storybook-static/
 !.gitkeep
 
 # ===================================
+# Local-only operations data (see docs/operations/README.md)
+# ===================================
+# 서버 인벤토리, 실제 env 백업, 앱 서명 키, DB 덤프, 릴리스 초안 등
+/.local/
+# Claude Code 개인 설정 (공유 설정은 CLAUDE.md, .claude/settings.json)
+CLAUDE.local.md
+.claude/settings.local.json
+# 앱 서명/스토어 자격 증명
+*.keystore
+credentials.json
+*service-account*.json
+# DB 덤프
+*.dump
+*.sql.gz
+
+# ===================================
 # Diagnostic & Reports
 # ===================================
 report.[0-9]*.[0-9]*.[0-9]*.[0-9]*.json

@@ -4,6 +4,7 @@
  * 실행: node backend/scripts/init-user-settings.js
  */
 
+require('dotenv').config({ path: require('path').join(__dirname, '..', '.env') });
 const { DataSource } = require('typeorm');
 
 // TypeORM 설정
@@ -12,7 +13,7 @@ const AppDataSource = new DataSource({
   host: process.env.DB_HOST || 'localhost',
   port: parseInt(process.env.DB_PORT || '5432'),
   username: process.env.DB_USERNAME || 'dailymeal_user',
-  password: process.env.DB_PASSWORD || 'dailymeal2024!',
+  password: process.env.DB_PASSWORD,
   database: process.env.DB_NAME || 'dailymeal',
   entities: ['dist/entities/**/*.entity.js'],
   synchronize: false,

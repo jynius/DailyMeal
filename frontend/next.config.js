@@ -12,6 +12,10 @@ const nextConfig = {
   // the `.next` build inside the frontend folder.
   outputFileTracingRoot: path.resolve(__dirname),
 
+  // 배포 시 새 빌드를 별도 폴더에 만든 뒤 .next 와 교체하기 위함 (bin/deploy.sh).
+  // 기본값은 .next 이며 next start 는 항상 .next 를 사용한다.
+  distDir: process.env.NEXT_BUILD_DIR || '.next',
+
   experimental: {
     optimizePackageImports: ['lucide-react'],
   },

@@ -30,14 +30,14 @@ stop_dev() {
 stop_prod() {
     echo "⏹️  DailyMeal 프로덕션 서버 중지 중..."
     pm2 delete dailymeal-backend 2>/dev/null || true
-    pm2 delete dailymeal-frontend-hybrid 2>/dev/null || true
+    pm2 delete dailymeal-frontend 2>/dev/null || true
     echo "✅ DailyMeal 프로덕션 서버가 중지되었습니다."
 }
 
 stop_all() {
-    echo "⏹️  모든 DailyMeal 서비스 중지 중..."
-    pm2 delete all 2>/dev/null || true
-    echo "✅ 모든 DailyMeal 서비스가 중지되었습니다."
+    # DailyMeal 프로세스만 중지 (같은 서버의 다른 PM2 앱은 건드리지 않음)
+    stop_dev
+    stop_prod
 }
 
 # 인자 처리

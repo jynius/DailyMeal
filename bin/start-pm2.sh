@@ -11,7 +11,7 @@ echo "📂 프로젝트 루트: $PROJECT_ROOT"
 
 # 환경 변수 설정
 export NODE_ENV=development
-export NEXT_PUBLIC_API_URL=http://localhost:8000
+export NEXT_PUBLIC_API_URL=http://localhost:8000/api
 export NEXT_PUBLIC_SITE_URL=http://localhost:3000
 
 # 1. 백엔드 의존성 설치

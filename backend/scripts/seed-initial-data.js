@@ -8,6 +8,7 @@
  *   DB_HOST, DB_PORT, DB_USERNAME, DB_PASSWORD, DB_NAME
  */
 
+require('dotenv').config({ path: require('path').join(__dirname, '..', '.env') });
 const { Client } = require('pg');
 const bcrypt = require('bcryptjs');
 
@@ -16,7 +17,7 @@ const client = new Client({
   host: process.env.DB_HOST || 'localhost',
   port: parseInt(process.env.DB_PORT || '5432'),
   user: process.env.DB_USERNAME || 'dailymeal_user',
-  password: process.env.DB_PASSWORD || 'dailymeal2024!',
+  password: process.env.DB_PASSWORD,
   database: process.env.DB_NAME || 'dailymeal',
 });
 

@@ -1,5 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import * as crypto from 'crypto';
+import { requireEnv } from '../config/load-secrets';
 
 @Injectable()
 export class CryptoService {
@@ -8,9 +9,8 @@ export class CryptoService {
   private readonly iv: Buffer;
 
   constructor() {
-    // 환경 변수에서 키 가져오기, 없으면 기본값 사용 (프로덕션에서는 반드시 설정해야 함)
-    const secretKey =
-      process.env.ENCRYPTION_KEY || 'dailymeal-secret-key-32-chars!';
+    // 기본값 없음: ENCRYPTION_KEY 가 없으면 기동 실패. 값을 바꾸면 기존 공유 링크 ID 가 무효화된다.
+    const secretKey = requireEnv('ENCRYPTION_KEY');
     this.key = crypto.scryptSync(secretKey, 'salt', 32);
     this.iv = Buffer.alloc(16, 0); // 초기화 벡터
   }

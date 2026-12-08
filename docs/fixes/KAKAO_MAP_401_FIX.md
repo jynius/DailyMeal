@@ -122,7 +122,7 @@ https://*.vercel.app    # 와일드카드는 지원 안 됨 (각각 등록 필�
 ### .env.local 파일
 ```bash
 # frontend/.env.local
-NEXT_PUBLIC_KAKAO_API_KEY =9a51447dcf94f75c12430b8439214e87
+NEXT_PUBLIC_KAKAO_API_KEY =<KAKAO_JS_KEY>
 ```
 
 ### 등록할 도메인

@@ -171,7 +171,7 @@ createdAt (timestamp)
 
 ```properties
 # 암호화 키 (32자 이상 권장)
-ENCRYPTION_KEY=dailymeal-secret-key-32-chars!
+ENCRYPTION_KEY=<ENCRYPTION_KEY>
 
 # 프론트엔드 URL (공유 링크용)
 FRONTEND_URL=http://localhost:3000

@@ -15,12 +15,11 @@
 npm run deploy
 ```
 
-**기능:**
-- ✅ 환경 변수 확인 (.env.production)
-- ✅ 기존 PM2 프로세스 중지
-- ✅ 백엔드/프론트엔드 의존성 설치 및 빌드
-- ✅ PM2로 서비스 시작 (ecosystem.config.js 사용)
-- ✅ 배포 상태 확인 및 로그 출력
+**기능:** (자세한 흐름은 `docs/operations/README.md`)
+- ✅ 사전 점검 (.env, .env.production, 필수 비밀 키)
+- ✅ 기존 프로세스를 유지한 채 백엔드/프론트엔드 빌드 (lockfile 변경 시에만 npm ci)
+- ✅ 대기 중인 마이그레이션 표시, `--migrate` 시 실행
+- ✅ `pm2 startOrReload` 후 `/api/health` 헬스 체크, 실패 시 이전 빌드로 롤백
 
 **사용 시나리오:**
 - 서버에 새 버전 배포

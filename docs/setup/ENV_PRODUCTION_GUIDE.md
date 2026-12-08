@@ -26,7 +26,7 @@ NEXT_PUBLIC_API_URL=/api
 NEXT_PUBLIC_SITE_URL=https://www.dailymeal.life
 
 # 카카오 API 설정 (실제 키로 변경)
-NEXT_PUBLIC_KAKAO_API_KEY=197d152438e3a21af616caac12a6db11
+NEXT_PUBLIC_KAKAO_API_KEY=<KAKAO_JS_KEY>
 ```
 
 ---

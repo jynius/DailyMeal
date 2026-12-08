@@ -35,6 +35,13 @@ export const dataSourceOptions: DataSourceOptions = {
     MealShare,
     ShareTracking,
   ],
+  // ts-node(CLI): src/db/migrations/*.ts, 빌드 후: dist/src/db/migrations/*.js (dist 의 .d.ts 제외)
+  migrations: [
+    __dirname +
+      (__filename.endsWith('.ts')
+        ? '/src/db/migrations/*.ts'
+        : '/src/db/migrations/*.js'),
+  ],
   synchronize: process.env.NODE_ENV !== 'production',
   logging: process.env.NODE_ENV !== 'production',
 };
